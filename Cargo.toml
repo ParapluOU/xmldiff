@@ -1,0 +1,23 @@
+# ParapluOU fork of `xmldiff` 0.7.0 (upstream: logisky/LogiSheets crates/xmldiff).
+#
+# Forked for the Parture verovio2 equivalence harness. Upstream's diff is
+# structure-only: same-length sibling arrays are declared equal WITHOUT
+# comparing their contents (a literal `// FIXME` in diff.rs), and node merging
+# iterates a HashMap (non-deterministic). Both made the SVG equivalence test
+# pass renders with mismatched coordinates and flake. This fork:
+#   * recurses into equal-length arrays and compares their elements, so
+#     attribute-value (e.g. SVG `d=`/coordinate) differences are detected;
+#   * makes node merging deterministic (first-appearance order).
+[package]
+edition = "2018"
+name = "xmldiff"
+version = "0.7.0"
+authors = ["JeremyHe <yiliang.he@qq.com>", "Parture (ParapluOU)"]
+description = "compare 2 .xml files and show their differences (ParapluOU fork: deep + deterministic)"
+readme = "README.md"
+license = "MIT"
+repository = "https://github.com/ParapluOU/xmldiff"
+
+[dependencies.quick-xml]
+version = "0.31"
+features = ["serialize"]
